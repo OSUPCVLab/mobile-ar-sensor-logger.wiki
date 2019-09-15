@@ -12,6 +12,7 @@
 * iOS to Windows
 * iOS to Mac
 * Android to Windows
+* Android to Ubuntu
 
 # Clean data
 * iOS
