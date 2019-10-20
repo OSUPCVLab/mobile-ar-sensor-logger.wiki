@@ -46,10 +46,10 @@ by connecting the device to a computer (see the below Transfer data section).
 
 # Transfer data
 
-* [Android to Windows](https://github.com/OSUPCVLab/mobile-ar-sensor-logger/wiki/Transfer-Android-Windows.md)
-* [Android to Ubuntu](https://github.com/OSUPCVLab/mobile-ar-sensor-logger/wiki/Transfer-Android-Ubuntu.md)
-* [iOS to Windows](https://github.com/OSUPCVLab/mobile-ar-sensor-logger/wiki/Transfer-iOS-Windows.md)
-* [iOS to Mac](https://github.com/OSUPCVLab/mobile-ar-sensor-logger/wiki/Transfer-iOS-Mac.md)
+* [Android to Windows](Transfer-Android-Windows)
+* [Android to Ubuntu](Transfer-Android-Ubuntu)
+* [iOS to Windows](Transfer-iOS-Windows)
+* [iOS to Mac](Transfer-iOS-Mac)
 
 # Clear data
 
