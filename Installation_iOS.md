@@ -1,5 +1,13 @@
 # Install from App Store
 
+
 # Build and install from source
-Requirement: a computer with MacOS and the Xcode IDE, and an iOS device
-The exact steps are explained by Chris Ching at [here](https://codewithchris.com/deploy-your-app-on-an-iphone/).
+
+Requirement: Xcode IDE, and an iOS device with iOS 8.0+.
+
+Open the MarsLogger project in Xcode.
+
+Connect the iOS device to the computer, and select the device in Xcode to run the app.
+
+The issues about certificates are explained by Chris Ching at 
+[here](https://codewithchris.com/deploy-your-app-on-an-iphone/).
