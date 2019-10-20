@@ -9,11 +9,11 @@ the two data streams are synced to one clock.
 
 # Installation
 
-* [Android](Installation_Android.md)
-* [iOS](Installation_iOS.md)
+* [[Installation Android]]
+* [[Installation iOS]]
 
 # Data Format
-* [Format description](Format_Description.md)
+* [[Format description]]
 * [Sample data Android](https://drive.google.com/open?id=1AeAd4J9yW8lvAaeSxZAECQEeNQlLzoxx)
 * [Sample data iOS](https://drive.google.com/open?id=101K0bQcADHNNLu3OiMdoU1ukGvw_UwT7)
 * [Many sample data](https://drive.google.com/open?id=1ryBXpcrpTsou-7HJDcHhq6sDI2zGCpFT)
@@ -46,10 +46,10 @@ by connecting the device to a computer (see the below Transfer data section).
 
 # Transfer data
 
-* [Android to Windows](Transfer_Android_Windows.md)
-* [Android to Ubuntu](Transfer_Android_Ubuntu.md)
-* [iOS to Windows](Transfer_iOS_Windows.md)
-* [iOS to Mac](Transfer_iOS_Mac.md)
+* [Android to Windows](https://github.com/OSUPCVLab/mobile-ar-sensor-logger/wiki/Transfer-Android-Windows.md)
+* [Android to Ubuntu](https://github.com/OSUPCVLab/mobile-ar-sensor-logger/wiki/Transfer-Android-Ubuntu.md)
+* [iOS to Windows](https://github.com/OSUPCVLab/mobile-ar-sensor-logger/wiki/Transfer-iOS-Windows.md)
+* [iOS to Mac](https://github.com/OSUPCVLab/mobile-ar-sensor-logger/wiki/Transfer-iOS-Mac.md)
 
 # Clear data
 
