@@ -1,6 +1,3 @@
-# Install from Google Play
-
-
 # Build and install from source
 
 Requirement: Android Studio, an Android device with API level 21+.
@@ -12,3 +9,6 @@ Open the MarsLogger project in Android Studio.
 
 Build and run the app on the Android emulator or an actual Android device.
 
+# Install from Google Play
+
+To be added.
