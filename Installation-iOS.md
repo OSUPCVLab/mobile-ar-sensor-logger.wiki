@@ -20,7 +20,7 @@ To be added.
 
 ## "Failed to create provisioning profile"
 
-Referring to [here] and the hint within the error message, 
+Referring to [here](https://stackoverflow.com/questions/39603667/failed-to-create-provisioning-profile) and the hint within the error message, 
 you may "change your bundle identifier to a unique string to try again".
 
 ## "Permission failure: Your account does not have permission to create iOS Distribution certificates"
