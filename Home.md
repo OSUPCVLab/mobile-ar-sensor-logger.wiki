@@ -25,7 +25,7 @@ the two data streams are synced to one clock.
 Open the Mars Logger app, press the Record button to start logging, 
 and then press the Stop button to finish logging.
 
-By default upon start, auto exposure is on and auto focus is locked. 
+By default upon start, auto exposure and auto focus is on. 
 Tap the screen to lock focus at a particular area and lock the exposure. 
 Note it is observed that after locking focus at an area even the AF mode is not 
 AF locked (i.e., CONTROL_AF_MODE_OFF), the recorded focus distance remains fixed.
