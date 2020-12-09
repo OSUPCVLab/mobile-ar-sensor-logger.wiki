@@ -94,3 +94,58 @@ python $BAG_PYTHON --video $IOS_DATA_DIR/IMG_4302.MP4 \
 --video_time_file $IOS_DATA_DIR/movie_metadata.csv \
 --output_bag $IOS_DATA_DIR/movie.bag
 ```
+
+By default, the video frames are downsampled by a factor of 2. 
+To prevent downsampling, pass "--max_video_frame_height=10000" to the above bagcreater commands.
+
+# Process the Rosbag with a VIO method
+
+We show how to configure a VIO (visual inertial odometry) method to process the rosbag.
+
+## Configure IMU parameters
+For [IMU noise parameters](https://github.com/ethz-asl/kalibr/wiki/IMU-Noise-Model), I often find good results with the following values in metric units.
+
+| VIO | gyro white noise | accelerometer white noise | gyro random walk | accelerometer random walk |
+|--|--|--|--|--|
+| [OKVIS](https://github.com/ethz-asl/okvis) |24.0e-4 | 16.0e-3 | 2.0e-5 | 5.5e-5 |
+| [VINS-Mono](https://github.com/HKUST-Aerial-Robotics/VINS-Mono) | 24.0e-3 | 16.0e-2 | 2.0e-4 | 5.5e-4 |
+
+The values for VINS-Mono are those for OKVIS scaled up by $\sqrt(f)$ because they use different IMU integration schemes.
+Due to implementation variations, VINS methods may need different noise parameters for the same IMU.
+Given a VINS method, I suggest tuning the IMU noise parameters starting from the values provided for its sample dataset.
+
+The IMU systematic errors including scale factor errors, misalignment, g-sensitivity can usually be safely ignored from my experience with consumer smartphones (>200$).
+
+## Configure camera parameters
+
+The camera projection parameters should be set according to values provided in movie_metadata.csv.
+If the above kalibr_bagcreater downsamples by a factor of 2 (by default), then the projection parameters should be also downscaled by 2,
+```
+f_x / 2, f_y / 2, c_x / 2, c_y / 2.
+```
+
+[A radial tangential distortion model as in OpenCV](https://docs.opencv.org/master/dc/dbb/tutorial_py_calibration.html) can be used for the wide-angle lens of the rear color cameras on smartphones, and often times, the distortion parameters can be set zero.
+
+The frame readout time can be either read from the movie_metadata.csv or set to 1.0/30 s.
+
+The camera time offset relative to the IMU can be set zero if camera and IMU timestamps do not differ significantly (e.g., when some Android phone timestamps camera frames and IMU readings with different clocks).
+
+## Configure camera-IMU extrinsic parameters
+The IMU and camera on nearly all smartphones (Android or iOS) have the same nominal orientation, as shown in 
+[the Android doc](https://developer.android.com/guide/topics/sensors/sensors_overview#sensors-coords) and the below drawing.
+![the drawing](./drawings/coordinate_frames.svg)
+
+Because the IMU and camera are not too far, within 10 cm, their relative translation can be safely ignored for practical VINSs.
+Thus, their relative pose is
+```
+T_imu_cam =
+[0, -1, 0, 0;
+ -1, 0, 0, 0;
+ 0, 0, -1, 0;
+ 0, 0, 0, 1]
+```
+such that point of homogeneous coordinates in imu frame = T_imu_cam * point of homogeneous coordinates in camera frame.
+
+## Run VINS-Mono
+
+After the configuration file is prepared as above, then you can try out [VINS-Mono](https://github.com/HKUST-Aerial-Robotics/VINS-Mono).
