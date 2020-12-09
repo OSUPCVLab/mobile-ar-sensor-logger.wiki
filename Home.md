@@ -110,7 +110,9 @@ For [IMU noise parameters](https://github.com/ethz-asl/kalibr/wiki/IMU-Noise-Mod
 | [OKVIS](https://github.com/ethz-asl/okvis) |24.0e-4 | 16.0e-3 | 2.0e-5 | 5.5e-5 |
 | [VINS-Mono](https://github.com/HKUST-Aerial-Robotics/VINS-Mono) | 24.0e-3 | 16.0e-2 | 2.0e-4 | 5.5e-4 |
 
-The values for VINS-Mono are those for OKVIS scaled up by $\sqrt(f)$ because they use different IMU integration schemes.
+The values for VINS-Mono are those for OKVIS scaled up by <img src="https://latex.codecogs.com/svg.latex?\sqrt{f}"> 
+for an IMU with sampling rate <img src="https://latex.codecogs.com/svg.latex?f%20"> Hz 
+because they use different IMU integration schemes.
 Due to implementation variations, VINS methods may need different noise parameters for the same IMU.
 Given a VINS method, I suggest tuning the IMU noise parameters starting from the values provided for its sample dataset.
 
