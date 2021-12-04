@@ -9,7 +9,7 @@ Open the MarsLogger project in Xcode.
 
 Connect the iOS device to the computer, and select the device in Xcode to run the app.
 
-The issues about certificates are explained by Chris Ching at 
+If you encounter issues about certificates, please refer to the excellent explanations by Chris Ching at 
 [here](https://codewithchris.com/deploy-your-app-on-an-iphone/).
 
 # Install from App Store
@@ -27,3 +27,16 @@ you may "change your bundle identifier to a unique string to try again".
 
 You do not need iOS Distribution certificates. 
 An iOS Development certificate suffices.
+
+## In building MarsLoggerOpenCV: 'opencv2/opencv.hpp' file not found.
+
+MarsLoggerOpenCV depends on the opencv framework which can be installed as below.
+
+Download opencv2.framework from [here](https://sourceforge.net/projects/opencvlibrary/files/opencv-ios/2.4.9/) 
+to a local directory, e.g., marslogger_ios/Thirdparty.
+
+Then include the framework in the configuration for the MarsLoggerOpenCV target by choosing tab Build Phases, 
+and then the drop list Link Binary With Libraries > + > Add Other... > Add Files..., 
+and final select the OpenCV framework under Thirdparty folder.
+
+For visual guidance, see [here](https://docs.opencv.org/2.4/doc/tutorials/ios/hello/hello.html#opencvioshelloworld).
